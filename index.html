@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список дел - Исходный заголовок</title>
+    <!-- Подключаем jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        
+        h1 {
+            color: #333;
+        }
+        
+        ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+        
+        li {
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        button {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        button:hover {
+            background-color: #0056b3;
+        }
+        
+        .gray {
+            background-color: #f0f0f0;
+        }
+        
+        .white {
+            background-color: white;
+        }
+        
+        .new-item {
+            background-color: #e7f3ff;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="main-title">Мой список дел</h1>
+    
+    <ul id="todo-list">
+        <li>Помыть посуду</li>
+        <li>Сделать домашнее задание</li>
+        <li>Купить продукты</li>
+        <li>Позвонить другу</li>
+        <li>Заняться спортом</li>
+    </ul>
+    
+    <button id="action-button">Выполнить задания jQuery</button>
+    
+    <script>
+        $(document).ready(function() {
+            // Обработчик нажатия на кнопку
+            $('#action-button').click(function() {
+                // 1. Изменяем текст заголовка страницы
+                $('#main-title').text('Список дел - jQuery в действии!');
+                
+                // 2. Красим четные элементы в серый, нечетные в белый
+                $('#todo-list li').each(function(index) {
+                    if ((index + 1) % 2 === 0) {
+                        // Четные элементы (индекс + 1, так как индексация с 0)
+                        $(this).removeClass('white').addClass('gray');
+                    } else {
+                        // Нечетные элементы
+                        $(this).removeClass('gray').addClass('white');
+                    }
+                });
+                
+                // 3. Добавляем новый пункт в конец списка
+                $('#todo-list').append('<li class="new-item">Изучить jQuery</li>');
+                
+                // Делаем кнопку неактивной после нажатия
+                $(this).prop('disabled', true).text('Задания выполнены!');
+            });
+        });
+    </script>
+</body>
+</html>
